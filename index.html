@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>丁丁教育中心 TING TING Education Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS 設計系統 ===== */
+    :root {
+      --primary: #7B5EA7;
+      --primary-dark: #5a4080;
+      --accent: #E8508A;
+      --blue: #4A90D9;
+      --gold: #C9A84C;
+      --bg: #FAF8FF;
+      --white: #ffffff;
+      --text: #2d2d2d;
+      --text-light: #666;
+      --shadow: 0 4px 20px rgba(123,94,167,0.15);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ===== 導航欄 ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(123,94,167,0.1);
+      z-index: 1000;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      line-height: 1.3;
+    }
+
+    .nav-logo span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--accent);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.85rem !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .nav-toggle span {
+      width: 25px; height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== Hero Banner ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2d1b5e 0%, #5a2d7a 35%, #8b3a8f 65%, #c44f7d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 6px 20px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: white;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .hero h1 .accent { color: #f9c8dc; }
+
+    .hero-en {
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-tagline strong { color: #f9c8dc; font-weight: 500; }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+      padding: 14px 32px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 2px solid rgba(255,255,255,0.6);
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: white;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll::after {
+      content: '↓';
+      font-size: 1.2rem;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== Section 通用 ===== */
+    section { padding: 80px 5%; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 50px; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== 三大亮點 ===== */
+    .highlights { background: var(--white); }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .highlight-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(123,94,167,0.1);
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-icon {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .icon-purple { background: linear-gradient(135deg, #e8dff7, #d4c4f0); }
+    .icon-pink { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .icon-blue { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+
+    .highlight-card h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    /* ===== 辦學理念 ===== */
+    .philosophy {
+      background: linear-gradient(135deg, #f3eeff, #fce4f0);
+    }
+
+    .philosophy-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .philosophy-quote {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--primary-dark);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .philosophy-quote em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .philosophy-text {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 2;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== 課程快覽 ===== */
+    .courses-preview { background: var(--white); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .course-tag-item {
+      background: var(--bg);
+      border: 1px solid rgba(123,94,167,0.15);
+      border-radius: 12px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .course-tag-item:hover {
+      background: linear-gradient(135deg, #f3eeff, #fce4f0);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .course-tag-item .cat {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .course-tag-item .name {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .limited-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #e6c040);
+      color: white;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-weight: 700;
+    }
+
+    .courses-cta { text-align: center; }
+
+    /* ===== CEFA 板塊 ===== */
+    .cefa-section {
+      background: linear-gradient(135deg, #1a0a3e 0%, #3d1a6e 50%, #5a1a6e 100%);
+      color: white;
+    }
+
+    .cefa-section .section-title { color: white; }
+    .cefa-section .section-sub { color: rgba(255,255,255,0.7); }
+    .cefa-section .section-tag { color: #f9c8dc; }
+
+    .cefa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cefa-value-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .cefa-value-card:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .cefa-value-card .v-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cefa-value-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: #f9c8dc;
+    }
+
+    .cefa-value-card p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+
+    .cefa-cta { text-align: center; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e6c040);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(201,168,76,0.4);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201,168,76,0.5);
+    }
+
+    /* ===== 聯絡我們快速入口 ===== */
+    .contact-strip {
+      background: var(--white);
+    }
+
+    .contact-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-item {
+      padding: 2rem 1rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid rgba(123,94,167,0.1);
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-item .c-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .contact-item .c-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-item .c-value {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #1a0a3e;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 40px 5%;
+      font-size: 0.85rem;
+      line-height: 2;
+    }
+
+    footer .footer-logo {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.2rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    footer a {
+      color: #f9c8dc;
+      text-decoration: none;
+    }
+
+    /* ===== 響應式 ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px; left: 0; right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1.5rem 5%;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        gap: 1.2rem;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      section { padding: 60px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導航欄 -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      丁丁教育中心
+      <span>TING TING Education Centre</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="選單">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">關於我們</a></li>
+      <li><a href="courses.html">課程資訊</a></li>
+      <li><a href="cefa.html">CEFA考級</a></li>
+      <li><a href="achievements.html">過往佳績</a></li>
+      <li><a href="gallery.html">花絮</a></li>
+      <li><a href="contact.html" class="nav-cta">聯絡我們</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✨ CEFA 香港指定考場</div>
+      <h1>丁丁<span class="accent">教育中心</span></h1>
+      <div class="hero-en">TING TING Education Centre</div>
+      <p class="hero-tagline">
+        <strong>以孩童為本，快樂中學習</strong><br>
+        專注普通話及中文語言藝術教育
+      </p>
+      <div class="hero-btns">
+        <a href="courses.html" class="btn-primary">瀏覽課程 →</a>
+        <a href="contact.html" class="btn-outline">立即查詢</a>
+      </div>
+    </div>
+    <div class="hero-scroll">向下滾動</div>
+  </section>
+
+  <!-- 三大亮點 -->
+  <section class="highlights">
+    <div class="section-header">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">為什麼選擇丁丁教育中心？</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon icon-purple">🎓</div>
+        <h3>專業語言教育</h3>
+        <p>丁老師持多項專業教師資格，曾任幼稚園及小學普通話專科老師多年，並多次擔任朗誦比賽評判。</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon icon-pink">🏅</div>
+        <h3>CEFA 香港指定考場</h3>
+        <p>本中心為 CEFA 少兒語言藝術表演考級香港指定考場，提供1-10級專業備試指導。</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon icon-blue">🌟</div>
+        <h3>歷年學生佳績</h3>
+        <p>學生於各大朗誦比賽及語言考評中屢獲殊榮，丁老師亦多次榮獲最佳及優秀指導獎。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 辦學理念 -->
+  <section class="philosophy">
+    <div class="philosophy-inner">
+      <div class="section-tag">我們的理念</div>
+      <p class="philosophy-quote">
+        「以孩童為本，<em>快樂中學習</em>」
+      </p>
+      <p class="philosophy-text">
+        丁丁教育中心致力為每一位學生提供優質的語言藝術教育，因材施教，陪伴每位孩子在輕鬆愉快的氛圍中建立紮實的語言根基，深受家長認同及孩子喜愛。
+      </p>
+    </div>
+  </section>
+
+  <!-- 課程快覽 -->
+  <section class="courses-preview">
+    <div class="section-header">
+      <div class="section-tag">Courses</div>
+      <h2 class="section-title">多元課程，因材施教</h2>
+      <p class="section-sub">涵蓋 PN 至 F6，語言朗誦、普通話、中文寫作及考級備試</p>
+      <div class="divider"></div>
+    </div>
+    <div class="courses-grid">
+      <div class="course-tag-item">
+        <div class="cat">語言朗誦</div>
+        <div class="name">普通話朗誦及聆聽與說話綜合班</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">語言朗誦</div>
+        <div class="name">朗誦比賽特訓班（普粵）</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">普通話綜合</div>
+        <div class="name">趣味普通話綜合課程</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">普通話綜合</div>
+        <div class="name">普通話聽說與漢語拼音班</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">考級備試</div>
+        <div class="name">CEFA 少兒語言藝術表演考級班</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">考級備試</div>
+        <div class="name">GAPSK 及 KPCC 普通話水平考試</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">中文寫作</div>
+        <div class="name">小學中文寫作技巧班</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">中文寫作</div>
+        <div class="name">中學中文寫作技巧班</div>
+      </div>
+      <div class="course-tag-item">
+        <div class="cat">功課輔導</div>
+        <div class="name">全科功課輔導班
+          <div class="limited-badge">期間限定</div>
+        </div>
+      </div>
+    </div>
+    <div class="courses-cta">
+      <a href="courses.html" class="btn-primary" style="background: linear-gradient(135deg, var(--primary), var(--accent)); color: white;">查看所有課程 →</a>
+    </div>
+  </section>
+
+  <!-- CEFA 板塊 -->
+  <section class="cefa-section">
+    <div class="section-header">
+      <div class="section-tag">CEFA 考級</div>
+      <h2 class="section-title">少兒語言藝術表演專業考級</h2>
+      <p class="section-sub">文化和旅遊部正規授權 · 3A級社會組織 · 適合3-15歲</p>
+      <div class="divider"></div>
+    </div>
+    <div class="cefa-grid">
+      <div class="cefa-value-card">
+        <div class="v-icon">🏆</div>
+        <h4>權威測評</h4>
+        <p>精準檢驗學習成果，文化和旅遊部正規授權考級資質</p>
+      </div>
+      <div class="cefa-value-card">
+        <div class="v-icon">⭐</div>
+        <h4>收獲榮譽</h4>
+        <p>助力孩子建立自信，獲得官方認可的專業資格證書</p>
+      </div>
+      <div class="cefa-value-card">
+        <div class="v-icon">📚</div>
+        <h4>充實升學檔案</h4>
+        <p>對接教改需求，充實學生的綜合素質測評檔案</p>
+      </div>
+      <div class="cefa-value-card">
+        <div class="v-icon">🤖</div>
+        <h4>適配 AI 時代</h4>
+        <p>打造語言表達等不可替代的人文軟實力</p>
+      </div>
+    </div>
+    <div class="cefa-cta">
+      <a href="cefa.html" class="btn-gold">了解更多 CEFA 考級資訊 →</a>
+    </div>
+  </section>
+
+  <!-- 聯絡入口 -->
+  <section class="contact-strip">
+    <div class="section-header">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title">立即聯絡我們</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-inner">
+      <a href="tel:+85296891547" class="contact-item">
+        <div class="c-icon">📞</div>
+        <div class="c-label">電話 / WhatsApp</div>
+        <div class="c-value">+852 9689 1547</div>
+      </a>
+      <a href="https://wa.me/85296891547" class="contact-item" target="_blank">
+        <div class="c-icon">💬</div>
+        <div class="c-label">WhatsApp 即時查詢</div>
+        <div class="c-value">丁老師</div>
+      </a>
+      <a href="https://www.facebook.com" class="contact-item" target="_blank">
+        <div class="c-icon">📘</div>
+        <div class="c-label">Facebook</div>
+        <div class="c-value">丁丁教育中心</div>
+      </a>
+      <a href="https://www.instagram.com/tingting.education.centre" class="contact-item" target="_blank">
+        <div class="c-icon">📷</div>
+        <div class="c-label">Instagram</div>
+        <div class="c-value">@tingting.education.centre</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">丁丁教育中心 TING TING Education Centre</div>
+    <p>香港新界沙田石門京瑞廣場二期十二樓F室 | 屯馬線石門站C出口</p>
+    <p>📞 <a href="tel:+85296891547">+852 9689 1547</a> &nbsp;|&nbsp;
+       📘 <a href="#">Facebook</a> &nbsp;|&nbsp;
+       📷 <a href="https://www.instagram.com/tingting.education.centre" target="_blank">Instagram</a>
+    </p>
+    <p style="margin-top:1rem; font-size:0.8rem; color:rgba(255,255,255,0.4);">
+      © 2025 丁丁教育中心 TING TING Education Centre. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    // 手機導航切換
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
